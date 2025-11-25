@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landlord Registration - StudentHostel</title>
+    <link rel="stylesheet" href="../styles/register.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="nav-container">
+            <div class="logo">StudentHostel</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="book.html">Book</a></li>
+                <li><a href="add_hostel.html">Add Hostel</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="form-container">
+            <h1>Landlord Registration</h1>
+            <form id="landlordForm">
+
+                <!-- Landlord Name -->
+                <div class="form-group">
+                    <label for="landlordName">Full Name *</label>
+                    <input type="text" id="landlordName" required>
+                </div>
+
+                <!-- Hostel Name -->
+                <div class="form-group">
+                    <label for="hostelName">Hostel Name *</label>
+                    <input type="text" id="hostelName" required>
+                </div>
+
+                <!-- Hostel Type -->
+                <div class="form-group">
+                    <label>Room Type *</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="roomType" value="Bed Seater"> Bed Seater</label>
+                        <label><input type="checkbox" name="roomType" value="Single Room"> Single Room</label>
+                        <label><input type="checkbox" name="roomType" value="Spacious Room"> Spacious Room</label>
+                        <label><input type="checkbox" name="roomType" value="All"> All Available</label>
+                    </div>
+                </div>
+
+                <!-- Location -->
+                <div class="form-group">
+                    <label for="hostelLocation">Location *</label>
+                    <select id="hostelLocation" required>
+                        <option value="">Select Location</option>
+                        <option value="Marine">Marine</option>
+                        <option value="Mungoni">Mungoni</option>
+                        <option value="Slaughter">Slaughter</option>
+                        <option value="Lowland">Lowland</option>
+                        <option value="Juverus">Juverus</option>
+                        <option value="Chuka Town">Chuka Town</option>
+                    </select>
+                </div>
+
+                <!-- Room Prices -->
+                <div class="form-group price-group">
+                    <label>Price per Semester (KSH)</label>
+                    <input type="number" id="priceBedSeater" placeholder="Bed Seater Price">
+                    <input type="number" id="priceSingleRoom" placeholder="Single Room Price">
+                    <input type="number" id="priceSpaciousRoom" placeholder="Spacious Room Price">
+                </div>
+
+                <!-- Rooms Available -->
+                <div class="form-group">
+                    <label>Number of Rooms Available *</label>
+                    <input type="number" id="roomsAvailable" required>
+                </div>
+
+                <!-- Username & Password -->
+                <div class="form-group">
+                    <label for="username">Username *</label>
+                    <input type="text" id="username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password *</label>
+                    <input type="password" id="password" required>
+                </div>
+
+                <!-- Payment Method -->
+                <div class="form-group">
+                    <label for="paymentMethod">Payment Method (Optional)</label>
+                    <select id="paymentMethod">
+                        <option value="">Select Payment Method</option>
+                        <option value="PayBill">PayBill</option>
+                        <option value="Till">Till</option>
+                        <option value="Poch">Poch</option>
+                        <option value="SendMoney">Send Money</option>
+                        <option value="Cash">Cash</option>
+                    </select>
+                </div>
+
+                <!-- Conditional Payment Fields -->
+                <div class="form-group payment-details" id="paybillDetails" style="display:none;">
+                    <label for="paybillNumber">PayBill Number</label>
+                    <input type="text" id="paybillNumber" placeholder="e.g., 123456">
+                    <label for="accountNumber">Account Name</label>
+                    <input type="text" id="accountNumber" placeholder="e.g., Hostel Name">
+                </div>
+
+                <div class="form-group payment-details" id="tillDetails" style="display:none;">
+                    <label for="tillNumber">Till Number</label>
+                    <input type="text" id="tillNumber" placeholder="e.g., 987654">
+                </div>
+
+                <button type="submit" class="btn btn-primary">Register Hostel</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/landlord_registration.js"></script>
+</body>
+</html>

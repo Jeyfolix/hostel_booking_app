@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Landlord Dashboard - StudentHostel</title>
+<link rel="stylesheet" href="../styles/style.css">
+<style>
+    body { font-family: Arial, sans-serif; background: #f0f2f5; margin:0; }
+    header { background: #007bff; color: #fff; padding: 1rem; display: flex; justify-content: space-between; align-items: center; }
+    .dashboard-container { max-width: 1200px; margin: 2rem auto; }
+    h3 { margin-bottom: 1rem; }
+    .form-container { background: #fff; padding: 1.5rem; border-radius: 10px; margin-bottom: 2rem; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    .form-group { margin-bottom: 1rem; }
+    label { display: block; margin-bottom: 0.5rem; font-weight: bold; }
+    input[type="text"], input[type="number"], select, input[type="file"] { width: 100%; padding: 0.5rem; border-radius: 5px; border: 1px solid #ccc; }
+    button { padding: 0.5rem 1rem; border: none; border-radius: 5px; cursor: pointer; }
+    .btn-primary { background: #007bff; color: #fff; }
+    .btn-primary:hover { background: #0056b3; }
+    .hostels-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(250px,1fr)); gap: 1rem; }
+    .hostel-card { background: #fff; padding: 1rem; border-radius: 10px; box-shadow: 0 0 5px rgba(0,0,0,0.1); }
+    .hostel-card img { width: 100%; height: 150px; object-fit: cover; border-radius: 5px; margin-bottom: 0.5rem; }
+    .hostel-card button { margin-top: 0.5rem; width: 100%; }
+    .image-preview img { width: 80px; height: 80px; margin-right: 5px; border-radius: 5px; }
+</style>
+</head>
+<body>
+<header>
+    <h2>Welcome, Landlord</h2>
+    <button onclick="logout()">Logout</button>
+</header>
+
+<div class="dashboard-container">
+    <div class="form-container">
+        <h3>Add New Hostel</h3>
+        <form id="addHostelForm">
+            <div class="form-group">
+                <label for="hostelName">Hostel Name *</label>
+                <input type="text" id="hostelName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="hostelType">Room Type *</label>
+                <select id="hostelType" required>
+                    <option value="">Select Room Type</option>
+                    <option value="Bed Seater">Bed Seater</option>
+                    <option value="Single Room">Single Room</option>
+                    <option value="Spacious Room">Spacious Room</option>
+                    <option value="All">All Available</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="hostelPrice">Price per Room *</label>
+                <input type="number" id="hostelPrice" required>
+            </div>
+
+            <div class="form-group">
+                <label for="hostelLocation">Location *</label>
+                <input type="text" id="hostelLocation" required>
+            </div>
+
+            <div class="form-group">
+                <label for="roomsAvailable">Number of Rooms Available *</label>
+                <input type="number" id="roomsAvailable" required>
+            </div>
+
+            <div class="form-group">
+                <label for="vacancyStatus">Vacancy Status *</label>
+                <select id="vacancyStatus" required>
+                    <option value="Vacant">Vacant</option>
+                    <option value="Booked">Booked</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="mainHostelImage">Main Hostel Image *</label>
+                <input type="file" id="mainHostelImage" accept="image/*" required>
+                <div class="image-preview" id="mainImagePreview"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="additionalImages">Additional Images (Optional, 3-4 max)</label>
+                <input type="file" id="additionalImages" accept="image/*" multiple>
+                <div class="image-preview" id="additionalPreview"></div>
+            </div>
+
+            <button type="submit" class="btn-primary">Add Hostel</button>
+        </form>
+    </div>
+
+    <h3>Your Hostels</h3>
+    <div class="hostels-grid" id="hostelsContainer">
+        <!-- Hostels will appear here -->
+    </div>
+</div>
+
+<script src="../js/landlord_dashboard_upload.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentHostel - Find Your Perfect Hostel</title>
+    <link rel="stylesheet" href="../styles/style.css" />
+    <style>
+        /* Image Gallery Styles */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 8px;
+            margin: 10px 0;
+        }
+        
+        .gallery-image {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-image:hover {
+            transform: scale(1.05);
+        }
+        
+        .main-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .modal-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .modal-image {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .selected-image {
+            border: 3px solid #3498db;
+        }
+        
+        .hostel-details {
+            margin: 15px 0;
+        }
+        
+        .detail-item {
+            margin: 8px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .detail-item strong {
+            min-width: 120px;
+            color: #333;
+        }
+        
+        .booked-label {
+            background: #e74c3c;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .vacant-label {
+            background: #27ae60;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="nav-container">
+            <div class="logo">StudentHostel</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="book.html">Book</a></li>
+                <li><a href="add_hostel.html">Add Hostel</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <a href="login.html" class="btn btn-login">Login</a>
+                <a href="add_hostel.html" class="btn btn-signup">Add Hostel</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Find Your Perfect Student Hostel</h1>
+            <p>Discover affordable, comfortable hostels near your university</p>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search by location, hostel name...">
+                <button class="search-btn" onclick="searchHostels()">Search</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Available Hostels -->
+    <section class="hostels-grid">
+        <h2 class="section-title">Available Hostels</h2>
+        <div class="hostels-container" id="hostelsContainer">
+            <!-- Hostels will be loaded here dynamically -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: info@studenthostel.com</p>
+                <p>Phone: +254 123 456 789</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Hostel Details Modal -->
+    <div id="hostelModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div id="modalContent">
+                <!-- Modal content will be loaded here -->
+            <div id="hostelDetails">
+                <!-- Hostel details and images will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/get_hostelss.js"></script>
+</body>
+</html>

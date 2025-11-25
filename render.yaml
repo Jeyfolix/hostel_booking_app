@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: hostel-booking
+    env: docker
+    dockerCommand: ""
+    plan: free
+    branch: main

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Hostel - StudentHostel</title>
+    <link rel="stylesheet" href="../styles/hostels.css" />
+    <style>
+        .image-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .preview-item {
+            position: relative;
+            display: inline-block;
+        }
+        .preview-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+            border: 2px solid #ddd;
+        }
+        .image-number {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .image-count {
+            margin-top: 5px;
+            font-size: 14px;
+            color: #666;
+        }
+        .image-count.warning {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        .image-count.success {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .form-text {
+            font-size: 12px;
+            color: #666;
+            margin-top: 4px;
+        }
+        .requirements {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            border-left: 4px solid #3498db;
+        }
+        .requirements h4 {
+            margin: 0 0 8px 0;
+            color: #2c3e50;
+        }
+        .requirements ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .requirements li {
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        .validation-success {
+            border-color: #27ae60 !important;
+        }
+        .validation-error {
+            border-color: #e74c3c !important;
+        }
+        
+        /* Room Types Styles */
+        .room-types-container {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .room-type-section {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+        }
+        
+        .room-type-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .room-type-checkbox {
+            transform: scale(1.2);
+        }
+        
+        .room-type-fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-left: 30px;
+        }
+        
+        .room-type-fields.hidden {
+            display: none;
+        }
+        
+        .price-input, .rooms-input {
+            width: 100%;
+        }
+        
+        @media (max-width: 768px) {
+            .room-type-fields {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="nav-container">
+            <div class="logo">StudentHostel</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="book.html">Book</a></li>
+                <li><a href="add_hostel.html">Add Hostel</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="form-container">
+            <h1>Add Your Hostel</h1>
+            
+            <div class="requirements">
+                <h4>📋 Image Requirements</h4>
+                <ul>
+                    <li><strong>Main Image:</strong> 1 high-quality front view of the hostel</li>
+                    <li><strong>Additional Images:</strong> 10-20 images showing rooms, facilities, amenities</li>
+                    <li><strong>Image Size:</strong> Maximum 5MB per image</li>
+                    <li><strong>Supported Formats:</strong> JPG, PNG, GIF, WebP</li>
+                </ul>
+            </div>
+
+            <form id="hostelForm">
+                <!-- Hostel Name -->
+                <div class="form-group">
+                    <label for="hostelName">Hostel Name *</label>
+                    <input type="text" id="hostelName" required placeholder="Enter hostel name (e.g., aJenera Hostel)">
+                    <small class="form-text">This name will be used to create a folder for your images</small>
+                </div>
+
+                <!-- Room Types Section -->
+                <div class="form-group">
+                    <label>Room Types Available *</label>
+                    <div class="room-types-container">
+                        <div class="room-type-section">
+                            <div class="room-type-header">
+                                <input type="checkbox" id="bedSeaterCheckbox" class="room-type-checkbox" value="Bed Seater">
+                                <label for="bedSeaterCheckbox" style="font-weight: bold; font-size: 16px;">🛏️ Bed Seater</label>
+                            </div>
+                            <div id="bedSeaterFields" class="room-type-fields hidden">
+                                <div class="form-group">
+                                    <label for="bedSeaterRooms">Rooms Available</label>
+                                    <input type="number" id="bedSeaterRooms" class="rooms-input" placeholder="0" min="0">
+                                </div>
+                                <div class="form-group">
+                                    <label for="bedSeaterPrice">Price per Semester (KSH)</label>
+                                    <input type="number" id="bedSeaterPrice" class="price-input" placeholder="15000" min="0">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="room-type-section">
+                            <div class="room-type-header">
+                                <input type="checkbox" id="singleRoomCheckbox" class="room-type-checkbox" value="Single Room">
+                                <label for="singleRoomCheckbox" style="font-weight: bold; font-size: 16px;">🚪 Single Room</label>
+                            </div>
+                            <div id="singleRoomFields" class="room-type-fields hidden">
+                                <div class="form-group">
+                                    <label for="singleRoomRooms">Rooms Available</label>
+                                    <input type="number" id="singleRoomRooms" class="rooms-input" placeholder="0" min="0">
+                                </div>
+                                <div class="form-group">
+                                    <label for="singleRoomPrice">Price per Semester (KSH)</label>
+                                    <input type="number" id="singleRoomPrice" class="price-input" placeholder="25000" min="0">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="room-type-section">
+                            <div class="room-type-header">
+                                <input type="checkbox" id="spaciousRoomCheckbox" class="room-type-checkbox" value="Spacious Room">
+                                <label for="spaciousRoomCheckbox" style="font-weight: bold; font-size: 16px;">🏠 Spacious Room</label>
+                            </div>
+                            <div id="spaciousRoomFields" class="room-type-fields hidden">
+                                <div class="form-group">
+                                    <label for="spaciousRoomRooms">Rooms Available</label>
+                                    <input type="number" id="spaciousRoomRooms" class="rooms-input" placeholder="0" min="0">
+                                </div>
+                                <div class="form-group">
+                                    <label for="spaciousRoomPrice">Price per Semester (KSH)</label>
+                                    <input type="number" id="spaciousRoomPrice" class="price-input" placeholder="35000" min="0">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <small class="form-text">Select at least one room type and specify available rooms and prices</small>
+                </div>
+
+                <!-- Location -->
+                <div class="form-group">
+                    <label for="hostelLocation">Location *</label>
+                    <select id="hostelLocation" required>
+                        <option value="">Select Location</option>
+                        <option value="Marine">Marine</option>
+                        <option value="Mungoni">Mungoni</option>
+                        <option value="Slaughter">Slaughter</option>
+                        <option value="Lowland">Lowland</option>
+                        <option value="Juverus">Juverus</option>
+                        <option value="Chuka Town">Chuka Town</option>
+                    </select>
+                </div>
+
+                <!-- Landlord Name -->
+                <div class="form-group">
+                    <label for="landlordName">Landlord Name *</label>
+                    <input type="text" id="landlordName" required placeholder="Enter full name">
+                </div>
+
+                <!-- Phone Number -->
+                <div class="form-group">
+                    <label for="phoneNumber">Phone Number *</label>
+                    <input type="tel" id="phoneNumber" required placeholder="+254712345678" pattern="[+][0-9]{10,15}">
+                    <small class="form-text">Format: +254712345678</small>
+                </div>
+
+                <!-- Payment Method -->
+                <div class="form-group">
+                    <label for="paymentMethod">Payment Method *</label>
+                    <select id="paymentMethod" required>
+                        <option value="">Select Payment Method</option>
+                        <option value="M-Pesa">M-Pesa</option>
+                        <option value="Bank Transfer">Bank Transfer</option>
+                        <option value="Cash">Cash</option>
+                    </select>
+                </div>
+
+                <!-- Payment Details -->
+                <div class="form-group">
+                    <label for="paymentDetails">PayBill/Till Number *</label>
+                    <input type="text" id="paymentDetails" placeholder="e.g., PayBill: 123456, Account: Hostel" required>
+                    <small class="form-text">For M-Pesa: PayBill number and account name. For Bank: Bank name and account number. For Cash: 'Direct cash payment'</small>
+                </div>
+
+                <!-- Main Hostel Image -->
+                <div class="form-group">
+                    <label for="mainHostelImage">Main Hostel Image *</label>
+                    <input type="file" id="mainHostelImage" accept="image/*" required>
+                    <small class="form-text">Front view of the hostel (max 5MB)</small>
+                    <div class="image-preview">
+                        <img id="mainImagePreview" src="#" alt="Main Image Preview" style="display: none;">
+                    </div>
+                </div>
+
+                <!-- Additional Images -->
+                <div class="form-group">
+                    <label for="additionalImages">Additional Images (10-20 images required) *</label>
+                    <input type="file" id="additionalImages" accept="image/*" multiple required>
+                    <small class="form-text">Select 10 to 20 images showing rooms, bathrooms, kitchen, common areas, etc.</small>
+                    <div id="imageCount" class="image-count">0/20 images selected</div>
+                    <div id="additionalPreview" class="image-preview"></div>
+                </div>
+
+                <!-- Vacancy Status -->
+                <div class="form-group">
+                    <label for="vacancyStatus">Overall Vacancy Status *</label>
+                    <select id="vacancyStatus" required>
+                        <option value="Vacant">Vacant</option>
+                        <option value="Booked">Fully Booked</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Add Hostel</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/add_hostels.js"></script>
+</body>
+</html>

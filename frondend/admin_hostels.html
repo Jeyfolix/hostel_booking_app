@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Hostels Management</title>
+    <link rel="stylesheet" href="../styles/admin_hostels.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="nav-container">
+            <div class="logo">StudentHostel Admin</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="admin_bookings.html">Bookings</a></li>
+                <li><a href="admin_hostels.html" class="active">Hostels</a></li>
+                <li><a href="add_hostel.html">Add Hostel</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="admin-header">
+            <h1>🏠 Hostels Management</h1>
+            <p>Manage all hostels, update availability, and edit hostel information</p>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">🏠</div>
+                <div class="stat-info">
+                    <h3 id="totalHostels">0</h3>
+                    <p>Total Hostels</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-info">
+                    <h3 id="availableHostels">0</h3>
+                    <p>Available Hostels</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔒</div>
+                <div class="stat-info">
+                    <h3 id="bookedHostels">0</h3>
+                    <p>Fully Booked</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🛏️</div>
+                <div class="stat-info">
+                    <h3 id="totalRooms">0</h3>
+                    <p>Total Rooms</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters and Search -->
+        <div class="filters-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search by hostel name, location, or landlord...">
+                <span class="search-icon">🔍</span>
+            </div>
+            <div class="filter-controls">
+                <select id="locationFilter">
+                    <option value="all">All Locations</option>
+                    <option value="Marine">Marine</option>
+                    <option value="Mungoni">Mungoni</option>
+                    <option value="Slaughter">Slaughter</option>
+                    <option value="Lowland">Lowland</option>
+                    <option value="Juverus">Juverus</option>
+                    <option value="Chuka Town">Chuka Town</option>
+                </select>
+                <select id="statusFilter">
+                    <option value="all">All Status</option>
+                    <option value="Vacant">Available</option>
+                    <option value="Fully Booked">Fully Booked</option>
+                </select>
+                <button id="addHostelBtn" class="btn-primary">➕ Add New Hostel</button>
+            </div>
+        </div>
+
+        <!-- Hostels Grid -->
+        <div class="hostels-container">
+            <div class="view-toggle">
+                <button class="view-btn active" data-view="grid">🟰 Grid View</button>
+                <button class="view-btn" data-view="list">📋 List View</button>
+            </div>
+
+            <div class="hostels-grid" id="hostelsView">
+                <!-- Hostels will be loaded here -->
+            </div>
+
+            <div class="loading-state" id="loadingState">
+                <div class="loading-spinner"></div>
+                <p>Loading hostels...</p>
+            </div>
+
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-icon">🏠</div>
+                <h3>No Hostels Found</h3>
+                <p>There are no hostels matching your criteria.</p>
+                <button class="btn-primary" onclick="window.location.href='add_hostel.html'">Add Your First Hostel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Hostel Modal -->
+    <div id="editModal" class="modal-overlay">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3>✏️ Edit Hostel</h3>
+                <span class="close-modal" onclick="closeEditModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="editHostelForm">
+                    <div class="form-columns">
+                        <div class="form-column">
+                            <div class="form-group">
+                                <label for="editHostelName">Hostel Name *</label>
+                                <input type="text" id="editHostelName" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="editLocation">Location *</label>
+                                <select id="editLocation" required>
+                                    <option value="Marine">Marine</option>
+                                    <option value="Mungoni">Mungoni</option>
+                                    <option value="Slaughter">Slaughter</option>
+                                    <option value="Lowland">Lowland</option>
+                                    <option value="Juverus">Juverus</option>
+                                    <option value="Chuka Town">Chuka Town</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="editLandlordName">Landlord Name *</label>
+                                <input type="text" id="editLandlordName" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="editPhoneNumber">Phone Number *</label>
+                                <input type="tel" id="editPhoneNumber" required pattern="[+][0-9]{10,15}">
+                            </div>
+                        </div>
+
+                        <div class="form-column">
+                            <div class="form-group">
+                                <label for="editPaymentMethod">Payment Method *</label>
+                                <select id="editPaymentMethod" required>
+                                    <option value="M-Pesa">M-Pesa</option>
+                                    <option value="Bank Transfer">Bank Transfer</option>
+                                    <option value="Cash">Cash</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="editPaymentDetails">Payment Details *</label>
+                                <input type="text" id="editPaymentDetails" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="editVacancyStatus">Vacancy Status *</label>
+                                <select id="editVacancyStatus" required>
+                                    <option value="Vacant">Vacant</option>
+                                    <option value="Fully Booked">Fully Booked</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Room Types Section -->
+                    <div class="room-types-section">
+                        <h4>🛏️ Room Types & Pricing</h4>
+                        <div id="editRoomTypesContainer">
+                            <!-- Room types will be dynamically added here -->
+                        </div>
+                    </div>
+
+                    <!-- Images Preview -->
+                    <div class="images-section">
+                        <h4>📸 Hostel Images</h4>
+                        <div class="current-images">
+                            <h5>Current Images</h5>
+                            <div id="currentImagesPreview" class="images-preview">
+                                <!-- Current images will be shown here -->
+                            </div>
+                        </div>
+                        
+                        <div class="new-images">
+                            <h5>Add New Images</h5>
+                            <div class="form-group">
+                                <label for="editMainImage">Update Main Image</label>
+                                <input type="file" id="editMainImage" accept="image/*">
+                            </div>
+                            <div class="form-group">
+                                <label for="editAdditionalImages">Add Additional Images</label>
+                                <input type="file" id="editAdditionalImages" accept="image/*" multiple>
+                                <small class="form-text">Select additional images to add to the existing ones</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn-cancel" onclick="closeEditModal()">Cancel</button>
+                        <button type="submit" class="btn-confirm">💾 Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🗑️ Delete Hostel</h3>
+                <span class="close-modal" onclick="closeDeleteModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="warning-message">
+                    <div class="warning-icon">⚠️</div>
+                    <p>Are you sure you want to delete this hostel? This action cannot be undone and will also delete all associated bookings and images.</p>
+                </div>
+
+                <div class="hostel-details">
+                    <div class="detail-row">
+                        <strong>Hostel Name:</strong>
+                        <span id="deleteHostelName">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <strong>Location:</strong>
+                        <span id="deleteHostelLocation">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <strong>Landlord:</strong>
+                        <span id="deleteHostelLandlord">-</span>
+                    </div>
+                </div>
+
+                <div class="reason-section">
+                    <label for="deleteReason"><strong>Reason for Deletion:</strong></label>
+                    <textarea id="deleteReason" placeholder="Enter reason for deletion..." rows="3" required></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeDeleteModal()">Keep Hostel</button>
+                    <button type="button" class="btn-danger" onclick="confirmDelete()">🗑️ Delete Hostel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions Modal -->
+    <div id="quickActionsModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>⚡ Quick Actions</h3>
+                <span class="close-modal" onclick="closeQuickActionsModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="quick-actions-grid">
+                    <button class="quick-action-btn" onclick="openEditModal(currentHostelId)">
+                        <span class="action-icon">✏️</span>
+                        <span class="action-text">Edit Hostel</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="toggleVacancyStatus(currentHostelId)">
+                        <span class="action-icon">🔄</span>
+                        <span class="action-text">Toggle Vacancy</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="viewBookings(currentHostelId)">
+                        <span class="action-icon">📋</span>
+                        <span class="action-text">View Bookings</span>
+                    </button>
+                    <button class="quick-action-btn btn-danger" onclick="openDeleteModal(currentHostelId)">
+                        <span class="action-icon">🗑️</span>
+                        <span class="action-text">Delete Hostel</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div id="notification" class="notification" style="display: none;"></div>
+
+    <script src="../js/admin_hostels.js"></script>
+</body>
+</html>

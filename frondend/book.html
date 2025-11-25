@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Hostel - StudentHostel</title>
+   <link rel="stylesheet" href="../styles/booking.css" />
+
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="nav-container">
+            <div class="logo">StudentHostel</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="book.html">Book</a></li>
+                <li><a href="add_hostel.html">Add Hostel</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="form-container">
+            <h1>Book Your Hostel</h1>
+            <div id="selectedHostelInfo" class="hostel-info-card" style="background: #f8f9fa; padding: 1.5rem; border-radius: 10px; margin-bottom: 2rem;">
+                <!-- Selected hostel info will be displayed here -->
+            </div>
+            
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label for="studentName">Your Full Name *</label>
+                    <input type="text" id="studentName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="studentEmail">Email Address *</label>
+                    <input type="email" id="studentEmail" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="studentPhone">Phone Number *</label>
+                    <input type="tel" id="studentPhone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="studentId">Student ID Number *</label>
+                    <input type="text" id="studentId" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="university">University/College *</label>
+                    <input type="text" id="university" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="course">Course *</label>
+                    <input type="text" id="course" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="yearOfStudy">Year of Study *</label>
+                    <select id="yearOfStudy" required>
+                        <option value="">Select Year</option>
+                        <option value="1">Year 1</option>
+                        <option value="2">Year 2</option>
+                        <option value="3">Year 3</option>
+                        <option value="4">Year 4</option>
+                        <option value="5">Year 5</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="semester">Semester *</label>
+                    <select id="semester" required>
+                        <option value="">Select Semester</option>
+                        <option value="Semester 1">Semester 1</option>
+                        <option value="Semester 2">Semester 2</option>
+                        <option value="Both Semesters">Both Semesters</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="emergencyContact">Emergency Contact Name *</label>
+                    <input type="text" id="emergencyContact" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="emergencyPhone">Emergency Contact Phone *</label>
+                    <input type="tel" id="emergencyPhone" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Submit Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/booking.js"></script>
+</body>
+</html>
